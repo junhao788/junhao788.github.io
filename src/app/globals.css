@@ -1,121 +1,41 @@
 @import "tailwindcss";
 
-@theme {
-  --font-sans: var(--font-geist-sans);
-  --font-mono: var(--font-geist-mono);
-  
-  --color-mint: #76EAD7;
-  --color-pink: #FF4B91;
-  --color-orange: #FF7B54;
-  --color-yellow: #FFD369;
-  --color-lime: #C1FF72;
-}
-
-:root {
-  --background: #000000;
-  --foreground: #ffffff;
-}
-
-body {
-  background: var(--background);
-  color: var(--foreground);
-  font-family: var(--font-sans), sans-serif;
-  overflow-x: hidden;
-  width: 100%;
+/* Poster series: black page, grey paper frames, black ink. Shared component styles live in src/lib/poster.ts. */
+@theme inline {
+  --font-sans: var(--font-inter), ui-sans-serif, system-ui, -apple-system, sans-serif;
 }
 
 html {
   scroll-behavior: smooth;
-  scroll-padding-top: 5rem;
+  scroll-padding-top: 3.5rem;
+  background: #000;
+}
+
+body {
+  background: #000;
+  color: #ececec;
+  font-family: var(--font-sans);
+  letter-spacing: -0.011em;
+  overflow-x: hidden;
 }
 
 ::selection {
-  background: var(--color-lime);
+  background: #ececec;
   color: #000;
 }
 
 :focus-visible {
-  outline-color: var(--color-lime);
+  outline: 2px solid currentColor;
+  outline-offset: 3px;
 }
 
-.portfolio-primary-link {
-  transition: background-color 180ms ease, transform 180ms ease;
-}
-
-.portfolio-primary-link:hover {
-  background-color: var(--color-lime);
-  transform: translateY(-2px);
-}
-
-.hero-bio a:focus-visible,
-.project-preview-image:focus-visible {
-  outline: 2px solid var(--color-lime);
-  outline-offset: 5px;
-}
+.no-scrollbar { scrollbar-width: none; }
+.no-scrollbar::-webkit-scrollbar { display: none; }
 
 @media (prefers-reduced-motion: reduce) {
-  html {
-    scroll-behavior: auto;
+  html { scroll-behavior: auto; }
+  *, *::before, *::after {
+    transition-duration: 0ms !important;
+    animation-duration: 0ms !important;
   }
-
-  .portfolio-primary-link,
-  .portfolio-primary-link svg,
-  .project-preview img {
-    transition: none;
-    transform: none;
-  }
-
-  .portfolio-primary-link:hover,
-  .project-preview:hover img {
-    transform: none;
-  }
-}
-
-@media (max-width: 639px) and (max-height: 700px) {
-  .hero-section[data-hero-mode='compact'] .hero-title-block h1 {
-    font-size: clamp(3rem, 14vw, 3.35rem);
-  }
-
-  .hero-section[data-hero-mode='compact'] .hero-bio-copy {
-    font-size: 0.875rem;
-    line-height: 1.55;
-  }
-
-  .hero-section[data-hero-mode='compact'] .hero-portrait {
-    aspect-ratio: 1;
-  }
-}
-
-@layer base {
-  h1, h2, h3 {
-    @apply font-bold tracking-tighter uppercase;
-    max-width: 100%;
-  }
-}
-
-.grid-bg {
-  background-image: 
-    linear-gradient(to right, rgba(255,255,255,0.05) 1px, transparent 1px),
-    linear-gradient(to bottom, rgba(255,255,255,0.05) 1px, transparent 1px);
-  background-size: 60px 60px;
-}
-
-.sticker-shadow {
-  box-shadow: 4px 4px 0px 0px rgba(0,0,0,1);
-}
-
-/* High-performance pre-blurred ambient glowing orbs */
-.glow-orb-1 {
-  background: radial-gradient(circle at center, rgba(245, 158, 11, 0.22) 0%, rgba(249, 115, 22, 0.08) 35%, rgba(0, 0, 0, 0) 70%);
-  will-change: transform, opacity;
-}
-
-.glow-orb-2 {
-  background: radial-gradient(circle at center, rgba(132, 204, 22, 0.25) 0%, rgba(16, 185, 129, 0.12) 35%, rgba(0, 0, 0, 0) 70%);
-  will-change: transform, opacity;
-}
-
-.glow-orb-3 {
-  background: radial-gradient(circle at center, rgba(219, 39, 119, 0.25) 0%, rgba(225, 29, 72, 0.08) 35%, rgba(0, 0, 0, 0) 70%);
-  will-change: transform, opacity;
 }

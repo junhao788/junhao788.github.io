@@ -8,7 +8,7 @@ const root = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '..');
 const html = fs.readFileSync(path.join(root, 'out', 'index.html'), 'utf8');
 
 test('hero introduction comes before the portrait in reading order', () => {
-  const title = html.indexOf('JUN HAO');
+  const title = html.indexOf('Jun Hao');
   const introduction = html.indexOf('Frontend &amp; Full-Stack Developer');
   const portrait = html.indexOf('Jun Hao Lim Portrait');
 

@@ -1,20 +1,30 @@
 import type { Metadata, Viewport } from "next";
-import { Geist, Geist_Mono } from "next/font/google";
+import { Anton, Archivo, Inter } from "next/font/google";
 import "./globals.css";
 
-const geistSans = Geist({
-  variable: "--font-geist-sans",
+const inter = Inter({
+  variable: "--font-inter",
   subsets: ["latin"],
 });
 
-const geistMono = Geist_Mono({
-  variable: "--font-geist-mono",
+// Tall, heavy display face for the tunnel walls.
+const anton = Anton({
+  variable: "--font-anton",
   subsets: ["latin"],
+  weight: "400",
+});
+
+// Extra-wide grotesk for the small poster labels around the tunnel.
+const archivo = Archivo({
+  variable: "--font-archivo",
+  subsets: ["latin"],
+  axes: ["wdth"],
 });
 
 export const metadata: Metadata = {
-  title: "Lim Jun Hao | Web Developer",
-  description: "Digital craftsman building premium interactive experiences.",
+  title: "Lim Jun Hao | Frontend & Full-Stack Developer",
+  description:
+    "Frontend and full-stack developer in Kuala Lumpur, building web experiences for FinTech and Web3.",
 };
 
 export const viewport: Viewport = {
@@ -28,13 +38,8 @@ export default function RootLayout({
   children: React.ReactNode;
 }>) {
   return (
-    <html
-      lang="en"
-      className={`${geistSans.variable} ${geistMono.variable} h-full antialiased`}
-    >
-      <body className="min-h-full flex flex-col" suppressHydrationWarning>
-        {children}
-      </body>
+    <html lang="en" className={`${inter.variable} ${anton.variable} ${archivo.variable} antialiased`}>
+      <body suppressHydrationWarning>{children}</body>
     </html>
   );
 }
