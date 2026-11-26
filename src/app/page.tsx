@@ -8,9 +8,10 @@ import ProjectPoster from '@/components/ProjectPoster';
 import Poster from '@/components/Poster';
 import FloorTitle from '@/components/FloorTitle';
 import CvShowcase from '@/components/CvShowcase';
+import Journey from '@/components/Journey';
 import ContactTunnel from '@/components/ContactTunnel';
 import ContactForm from '@/components/ContactForm';
-import { CV_URL, EMAIL, journey, projects, socials } from '@/lib/content';
+import { CV_URL, EMAIL, projects, socials } from '@/lib/content';
 import { anton, label, pillDark, pillLine, posterHeadline } from '@/lib/poster';
 
 const skills = [
@@ -93,31 +94,7 @@ export default function Home() {
         </Poster>
 
         {/* Experience */}
-        <section id="experience" aria-labelledby="experience-title" className="bg-black px-5 py-24 text-[#ececec] sm:px-10 sm:py-32 lg:px-16">
-          <div className={`${label} flex justify-between text-[0.65rem] text-[#ececec]/60`}>
-            <span>Experience and education</span>
-            <span>04 / 06</span>
-          </div>
-          <h2 id="experience-title" style={anton} className={`${posterHeadline} mt-6 text-[clamp(3.4rem,11vw,10rem)]`}>
-            The journey
-          </h2>
-          <ol className="mt-14 border-t-2 border-[#ececec]">
-            {journey.map((item) => (
-              <li
-                key={`${item.role}-${item.when}`}
-                className="group grid gap-3 border-b-2 border-[#ececec] px-1 py-8 transition-colors hover:bg-[#ececec] hover:text-black md:grid-cols-[minmax(0,16rem)_1fr] md:gap-10 md:px-4"
-              >
-                <p style={anton} className="text-[clamp(2.6rem,5vw,4.5rem)] leading-[0.9] tabular-nums">{item.when}</p>
-                <div>
-                  <h3 className="text-2xl font-bold tracking-tight sm:text-3xl">{item.role}</h3>
-                  <p className={`${label} mt-2 text-[0.7rem]`}>{item.org}</p>
-                  {item.meta && <p className="mt-2 text-[#ececec]/60 group-hover:text-black/60">{item.meta}</p>}
-                  {item.body && <p className="mt-4 max-w-[60ch] text-lg leading-relaxed">{item.body}</p>}
-                </div>
-              </li>
-            ))}
-          </ol>
-        </section>
+        <Journey />
 
         {/* CV */}
         <Poster

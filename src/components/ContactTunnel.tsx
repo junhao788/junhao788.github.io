@@ -3,31 +3,41 @@ import { motion, useReducedMotion } from 'framer-motion';
 import TunnelWall from '@/components/TunnelWall';
 import { anton, ease, label } from '@/lib/poster';
 
-/** A short tunnel that closes the poster series: the walls swing open when it scrolls into view. */
+/**
+ * A short tunnel that closes the poster series. Like the hero, the corridor arrives from the
+ * vanishing point with its walls already open, so the two words never cross on the way in.
+ */
 export default function ContactTunnel({ email }: { email: string }) {
   const reduce = useReducedMotion();
-  const wall = (dir: 1 | -1) => ({
-    initial: reduce ? false : { rotateY: 0 },
-    whileInView: { rotateY: dir * 62 },
-    viewport: { once: true, amount: 0.5 },
-    transition: { duration: 1.4, ease },
-  });
 
   return (
-    <div className="relative h-[clamp(20rem,62svh,40rem)] [container-type:size]">
-      <div aria-hidden="true" className="absolute inset-0" style={{ perspective: '42cqw' }}>
-        <div className="absolute inset-0 [transform-style:preserve-3d]">
+    <motion.div
+      initial={reduce ? false : 'far'}
+      whileInView="near"
+      viewport={{ once: true, amount: 0.4 }}
+      className="relative h-[clamp(20rem,62svh,40rem)] [container-type:size]"
+    >
+      <motion.div
+        aria-hidden="true"
+        variants={{ far: { opacity: 0 }, near: { opacity: 1, transition: { duration: 0.6 } } }}
+        className="absolute inset-0"
+        style={{ perspective: '42cqw' }}
+      >
+        <motion.div
+          variants={{ far: { z: -1800 }, near: { z: 0, transition: { duration: 1.8, ease } } }}
+          className="absolute inset-0 [transform-style:preserve-3d]"
+        >
           {[1, 2, 3, 4].map((i) => (
             <div key={i} className="absolute inset-[6%_3%] rounded-[2cqw] border border-black/20" style={{ transform: `translateZ(${-i * 18}cqw)` }} />
           ))}
-          <motion.div {...wall(1)} className="absolute bottom-[6%] left-[3%] top-[6%] w-[62cqw] [transform-origin:0%_50%]">
+          <div className="absolute bottom-[6%] left-[3%] top-[6%] w-[62cqw] [transform-origin:0%_50%]" style={{ transform: 'rotateY(62deg)' }}>
             <TunnelWall word="LET'S" side="left" />
-          </motion.div>
-          <motion.div {...wall(-1)} className="absolute bottom-[6%] right-[3%] top-[6%] w-[62cqw] [transform-origin:100%_50%]">
+          </div>
+          <div className="absolute bottom-[6%] right-[3%] top-[6%] w-[62cqw] [transform-origin:100%_50%]" style={{ transform: 'rotateY(-62deg)' }}>
             <TunnelWall word="TALK" side="right" />
-          </motion.div>
-        </div>
-      </div>
+          </div>
+        </motion.div>
+      </motion.div>
 
       <div className="absolute inset-0 flex flex-col items-center justify-center text-center">
         <h2 id="contact-title" className="sr-only">Let’s talk</h2>
@@ -37,6 +47,6 @@ export default function ContactTunnel({ email }: { email: string }) {
           Email me
         </a>
       </div>
-    </div>
+    </motion.div>
   );
 }
