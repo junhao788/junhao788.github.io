@@ -9,10 +9,10 @@ const projectRoot = path.resolve(testDirectory, '..');
 const html = fs.readFileSync(path.join(projectRoot, 'out', 'index.html'), 'utf8');
 
 test('renders projects in the requested priority order', () => {
-  const titles = [...html.matchAll(/<h3[^>]*>(Higgspay|WarrenText|CardLink|Filpal Directory System)<\/h3>/g)]
+  const titles = [...html.matchAll(/<h3[^>]*>(Higgspay|WarrenText|PAYtience|Filpal Directory System)<\/h3>/g)]
     .map((match) => match[1]);
 
-  assert.deepEqual(titles, ['Higgspay', 'WarrenText', 'CardLink', 'Filpal Directory System']);
+  assert.deepEqual(titles, ['Higgspay', 'WarrenText', 'PAYtience', 'Filpal Directory System']);
 });
 
 test('keeps the Higgspay project image available', () => {

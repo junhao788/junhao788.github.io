@@ -44,19 +44,25 @@ export default function Highlights() {
               <span>Highlight</span>
               <span>0{i + 1} / 0{facts.length}</span>
             </div>
-            <div className="[perspective:900px]">
+            {/* The flat word has almost no visible height, so the unrotated box watches the viewport for it. */}
+            <motion.div
+              initial={reduce ? false : 'flat'}
+              whileInView="standing"
+              viewport={{ once: true, amount: 0.3 }}
+              className="[perspective:900px]"
+            >
               <motion.div
-                initial={reduce ? false : { rotateX: 88, opacity: 0 }}
-                whileInView={{ rotateX: 0, opacity: 1 }}
-                viewport={{ once: true, amount: 0.6 }}
-                transition={{ duration: 1.1, delay: i * 0.12, ease }}
+                variants={{
+                  flat: { rotateX: 88, opacity: 0 },
+                  standing: { rotateX: 0, opacity: 1, transition: { duration: 1.1, delay: i * 0.12, ease } },
+                }}
                 style={{ transformOrigin: '50% 100%' }}
                 className="h-[clamp(7.5rem,17vw,15rem)] w-full"
                 aria-hidden="true"
               >
                 <TunnelWall word={fact.word} side="left" />
               </motion.div>
-            </div>
+            </motion.div>
             <p className="max-w-[34ch] text-lg font-semibold leading-snug tracking-tight sm:text-xl">
               <span className="sr-only">{fact.word}: </span>
               {fact.text}
