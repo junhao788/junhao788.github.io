@@ -31,16 +31,16 @@ export default function Home() {
         <Highlights />
 
         {/* Work */}
-        <section id="work" aria-labelledby="work-title" className="bg-black">
-          <div className="px-5 pb-10 pt-20 text-[#ececec] sm:px-10 sm:pt-28 lg:px-16">
-            <div className={`${label} flex justify-between text-[0.65rem] text-[#ececec]/60`}>
+        <section id="work" aria-labelledby="work-title" className="bg-ink">
+          <div className="px-5 pb-10 pt-20 text-paper sm:px-10 sm:pt-28 lg:px-16">
+            <div className={`${label} flex justify-between text-[0.65rem] text-paper/60`}>
               <span>Selected work</span>
               <span>0{projects.length} projects</span>
             </div>
-            <h2 id="work-title" style={anton} className={`${posterHeadline} mt-6 text-[clamp(3.4rem,11vw,10rem)]`}>
+            <h2 id="work-title" style={anton} className={`${posterHeadline} mt-6 text-[clamp(3.4rem,11vw,10rem)] text-pop`}>
               Work that’s live
             </h2>
-            <p className="mt-6 max-w-md text-lg text-[#ececec]/70">Four products I’ve built or helped build. Every one of them is online.</p>
+            <p className="mt-6 max-w-md text-lg text-paper/70">Four products I’ve built or helped build. Every one of them is online.</p>
           </div>
           {projects.map((project, i) => (
             <ProjectPoster key={project.title} project={project} index={i} total={projects.length} priority={i === 0} />
@@ -62,7 +62,7 @@ export default function Home() {
             <FloorTitle id="about-title">About me</FloorTitle>
 
             <div className="mt-16 grid gap-12 lg:grid-cols-12">
-              <div className="relative aspect-square overflow-hidden rounded-[22px] border-2 border-black bg-white lg:col-span-5">
+              <div className="relative aspect-square overflow-hidden rounded-[22px] border-2 border-ink bg-rose lg:col-span-5">
                 <Image
                   src="/junhao-chibi-laptop-transparent.png"
                   alt="Jun Hao Lim holding a laptop"
@@ -76,13 +76,13 @@ export default function Home() {
                   I started with smart contracts. Now I build the parts people actually touch: checkouts, dashboards and
                   the sites that explain a product.
                 </p>
-                <p className="mt-6 max-w-[58ch] text-lg leading-relaxed text-black/70">
+                <p className="mt-6 max-w-[58ch] text-lg leading-relaxed text-ink/70">
                   I work mostly in React, Next.js and TypeScript, and I’m comfortable taking a feature from the database
                   to the page. I care about interfaces that are clear on a phone and fast on a slow connection.
                 </p>
-                <dl className="mt-10 border-t-2 border-black">
+                <dl className="mt-10 border-t-2 border-ink">
                   {skills.map((s) => (
-                    <div key={s.group} className="grid gap-1 border-b-2 border-black py-4 sm:grid-cols-[10rem_1fr] sm:gap-6">
+                    <div key={s.group} className="grid gap-1 border-b-2 border-ink py-4 sm:grid-cols-[10rem_1fr] sm:gap-6">
                       <dt className={`${label} pt-1 text-[0.7rem]`}>{s.group}</dt>
                       <dd className="text-lg font-semibold">{s.items}</dd>
                     </div>
@@ -112,7 +112,7 @@ export default function Home() {
               <h2 id="cv-title" style={anton} className={`${posterHeadline} text-[clamp(3.4rem,9vw,8.5rem)]`}>
                 One page. Everything.
               </h2>
-              <p className="mt-6 max-w-sm text-lg leading-relaxed text-black/70">My experience, projects and skills in a single PDF.</p>
+              <p className="mt-6 max-w-sm text-lg leading-relaxed text-ink/70">My experience, projects and skills in a single PDF.</p>
               <div className="mt-9 flex flex-wrap gap-3">
                 <a href={CV_URL} download="Lim-Jun-Hao-Resume.pdf" className={pillDark}>Download CV</a>
                 <a href={CV_URL} target="_blank" rel="noopener noreferrer" className={pillLine}>Open in a new tab</a>
@@ -132,14 +132,14 @@ export default function Home() {
           }}
         >
           <ContactTunnel email={EMAIL} />
-          <div className="grid gap-12 border-t-2 border-black px-5 py-16 sm:px-10 lg:grid-cols-12 lg:px-16">
+          <div className="grid gap-12 border-t-2 border-ink px-5 py-16 sm:px-10 lg:grid-cols-12 lg:px-16">
             <div className="lg:col-span-5">
               <p className="text-[clamp(1.5rem,2.4vw,2rem)] font-semibold leading-[1.2] tracking-tight">
                 Hiring for a frontend or full-stack role? Send a message and I’ll get back to you.
               </p>
               <dl className="mt-10 space-y-5">
                 <div>
-                  <dt className={`${label} text-[0.65rem] text-black/60`}>Email</dt>
+                  <dt className={`${label} text-[0.65rem] text-ink/60`}>Email</dt>
                   <dd className="mt-1">
                     <a href={`mailto:${EMAIL}`} className="break-all text-lg font-semibold underline decoration-2 underline-offset-4">
                       {EMAIL}
@@ -147,7 +147,7 @@ export default function Home() {
                   </dd>
                 </div>
                 <div>
-                  <dt className={`${label} text-[0.65rem] text-black/60`}>Elsewhere</dt>
+                  <dt className={`${label} text-[0.65rem] text-ink/60`}>Elsewhere</dt>
                   <dd className="mt-1 flex gap-6">
                     {socials.map((s) => (
                       <a key={s.name} href={s.href} target="_blank" rel="noopener noreferrer" className="inline-flex items-center gap-1 text-lg font-semibold hover:underline">
@@ -166,7 +166,7 @@ export default function Home() {
         </Poster>
       </main>
 
-      <footer className="bg-black text-[#ececec]">
+      <footer className="bg-ink text-paper">
         <div className={`${label} flex flex-wrap items-center justify-between gap-3 px-5 py-8 text-[0.65rem] sm:px-10`}>
           <p>© 2026 Lim Jun Hao</p>
           <a href="#top" className="hover:underline">Back to top</a>

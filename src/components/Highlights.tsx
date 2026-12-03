@@ -32,11 +32,11 @@ export default function Highlights() {
         </h2>
       </div>
 
-      <ul className="grid border-t-2 border-black md:grid-cols-2">
+      <ul className="grid border-t-2 border-ink md:grid-cols-2">
         {facts.map((fact, i) => (
           <li
             key={fact.word}
-            className={`flex flex-col gap-5 border-black p-5 sm:p-8 lg:p-10 ${i > 0 ? 'border-t-2' : ''} ${
+            className={`flex flex-col gap-5 border-ink p-5 sm:p-8 lg:p-10 ${i > 0 ? 'border-t-2' : ''} ${
               i === 1 ? 'md:border-l-2 md:border-t-0' : ''
             } ${i === 3 ? 'md:border-l-2' : ''}`}
           >
@@ -60,7 +60,7 @@ export default function Highlights() {
                 className="h-[clamp(7.5rem,17vw,15rem)] w-full"
                 aria-hidden="true"
               >
-                <TunnelWall word={fact.word} side="left" />
+                <TunnelWall word={fact.word} side="left" misprint />
               </motion.div>
             </motion.div>
             <p className="max-w-[34ch] text-lg font-semibold leading-snug tracking-tight sm:text-xl">

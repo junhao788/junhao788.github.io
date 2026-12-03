@@ -1,27 +1,35 @@
 @import "tailwindcss";
 
-/* Poster series: black page, grey paper frames, black ink. Shared component styles live in src/lib/poster.ts. */
+/*
+ * Poster series printed in two colours, like a risograph:
+ * cobalt blue ink on blush paper, with fluorescent pink as the second ink.
+ * Shared component styles live in src/lib/poster.ts.
+ */
 @theme inline {
   --font-sans: var(--font-inter), ui-sans-serif, system-ui, -apple-system, sans-serif;
+  --color-ink: #1b2370;
+  --color-paper: #ffe3ee;
+  --color-pop: #ff3d9a;
+  --color-rose: #f7b8d2;
 }
 
 html {
   scroll-behavior: smooth;
   scroll-padding-top: 3.5rem;
-  background: #000;
+  background: #1b2370;
 }
 
 body {
-  background: #000;
-  color: #ececec;
+  background: #1b2370;
+  color: #ffe3ee;
   font-family: var(--font-sans);
   letter-spacing: -0.011em;
   overflow-x: hidden;
 }
 
 ::selection {
-  background: #ececec;
-  color: #000;
+  background: #ff3d9a;
+  color: #1b2370;
 }
 
 :focus-visible {

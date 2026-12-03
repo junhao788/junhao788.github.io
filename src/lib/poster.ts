@@ -12,8 +12,8 @@ export const posterHeadline = 'uppercase leading-[0.88] tracking-[-0.01em]';
 
 export const ease = [0.16, 1, 0.3, 1] as const;
 
-/** Black pill button with wide lettering. */
-export const pillDark = `${label} inline-flex h-12 items-center gap-2 rounded-full bg-black px-6 text-[0.72rem] text-[#ececec] transition-transform hover:-translate-y-0.5`;
+/** Primary pill button: fluorescent pink with cobalt lettering. */
+export const pillDark = `${label} inline-flex h-12 items-center gap-2 rounded-full border-2 border-ink bg-pop px-6 text-[0.72rem] text-ink transition-transform hover:-translate-y-0.5`;
 
 /** Outlined pill button for use on paper. */
-export const pillLine = `${label} inline-flex h-12 items-center gap-2 rounded-full border-2 border-black px-6 text-[0.72rem] text-black transition-colors hover:bg-black hover:text-[#ececec]`;
+export const pillLine = `${label} inline-flex h-12 items-center gap-2 rounded-full border-2 border-ink px-6 text-[0.72rem] text-ink transition-colors hover:bg-ink hover:text-paper`;

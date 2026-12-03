@@ -167,11 +167,11 @@ export default function TunnelHero() {
   });
 
   return (
-    <section ref={track} aria-labelledby="hero-name" className="relative bg-black">
+    <section ref={track} aria-labelledby="hero-name" className="relative bg-ink">
       <h1 id="hero-name" className="sr-only">Jun Hao Lim</h1>
 
       <div className="h-[calc(100svh-3.25rem)] p-2 sm:p-4">
-        <div className="relative [container-type:size] h-full overflow-hidden rounded-[20px] border-2 border-black bg-[#ececec] text-black sm:rounded-[30px]">
+        <div className="relative [container-type:size] h-full overflow-hidden rounded-[20px] border-2 border-ink bg-paper text-ink sm:rounded-[30px]">
           {/* 3D corridor */}
           <div aria-hidden="true" className="absolute inset-0" style={{ perspective: '42cqw' }}>
             <motion.div className="absolute inset-0 [transform-style:preserve-3d]" style={{ z: fly, opacity: corridorFade }}>
@@ -179,7 +179,7 @@ export default function TunnelHero() {
               {[1, 2, 3, 4, 5].map((i) => (
                 <div
                   key={i}
-                  className="absolute inset-[7%_3%] rounded-[2cqw] border border-black/20"
+                  className="absolute inset-[7%_3%] rounded-[2cqw] border border-pop/50"
                   style={{ transform: `translateZ(${-i * 18}cqw)` }}
                 />
               ))}
@@ -189,13 +189,13 @@ export default function TunnelHero() {
                 onAnimationComplete={handleWallSettled}
                 className="absolute bottom-[7%] left-[3%] top-[7%] w-[62cqw] [transform-origin:0%_50%]"
               >
-                <TunnelWall word={set.left} side="left" />
+                <TunnelWall word={set.left} side="left" misprint />
               </motion.div>
               <motion.div
                 {...wall(-1)}
                 className="absolute bottom-[7%] right-[3%] top-[7%] w-[62cqw] [transform-origin:100%_50%]"
               >
-                <TunnelWall word={set.right} side="right" />
+                <TunnelWall word={set.right} side="right" misprint />
               </motion.div>
             </motion.div>
           </div>
@@ -212,7 +212,7 @@ export default function TunnelHero() {
               className="flex flex-col items-center"
             >
               <p className={`${label} hidden text-[clamp(0.55rem,1.6cqw,1.15rem)] sm:block`}>Portfolio 26</p>
-              <p className={`${label} mt-1 hidden text-[clamp(0.55rem,0.7cqw,0.65rem)] text-black/60 sm:block`}>Produced by Lim Jun Hao</p>
+              <p className={`${label} mt-1 hidden text-[clamp(0.55rem,0.7cqw,0.65rem)] text-ink/60 sm:block`}>Produced by Lim Jun Hao</p>
               <div className="relative mt-[1.5cqh] grid place-items-center">
                 <AnimatePresence mode="popLayout" initial={false}>
                   <motion.p
@@ -222,13 +222,13 @@ export default function TunnelHero() {
                     exit={reduce ? undefined : { opacity: 0, scale: 1.8 }}
                     transition={{ duration: 0.5, ease }}
                     style={anton}
-                    className="bg-[#ececec] px-[1cqw] text-[clamp(1.75rem,8cqw,7rem)] leading-[0.9]"
+                    className="bg-paper px-[1cqw] text-[clamp(1.75rem,8cqw,7rem)] leading-[0.9] text-pop"
                   >
                     {set.middle}
                   </motion.p>
                 </AnimatePresence>
               </div>
-              <p className={`${label} mt-[1.5cqh] hidden text-[clamp(0.55rem,1cqw,0.8rem)] text-black/50 sm:block`}>Kuala Lumpur, MY</p>
+              <p className={`${label} mt-[1.5cqh] hidden text-[clamp(0.55rem,1cqw,0.8rem)] text-ink/50 sm:block`}>Kuala Lumpur, MY</p>
             </motion.div>
           </motion.div>
 
@@ -241,15 +241,15 @@ export default function TunnelHero() {
               <span className="tabular-nums">0{index + 1} / 0{SETS.length}</span>
               <span className="flex gap-1">
                 {SETS.map((pair, i) => (
-                  <span key={pair.left} className="relative h-[3px] w-6 overflow-hidden rounded-full bg-black/15">
-                    {i < index && <span className="absolute inset-0 bg-black" />}
+                  <span key={pair.left} className="relative h-[3px] w-6 overflow-hidden rounded-full bg-ink/15">
+                    {i < index && <span className="absolute inset-0 bg-pop" />}
                     {i === index && !intro && !reduce && (
                       <motion.span
                         key={index}
                         initial={{ scaleX: 0 }}
                         animate={{ scaleX: 1 }}
                         transition={{ duration: HOLD_MS / 1000, ease: 'linear' }}
-                        className="absolute inset-0 origin-left bg-black"
+                        className="absolute inset-0 origin-left bg-pop"
                       />
                     )}
                   </span>

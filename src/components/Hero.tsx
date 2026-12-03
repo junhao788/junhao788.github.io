@@ -30,7 +30,7 @@ export default function Hero() {
           <h2 id="intro-title" style={anton} className={`${posterHeadline} mt-5 text-[clamp(3.4rem,10.5vw,10rem)]`}>
             Frontend &amp; Full-Stack Developer
           </h2>
-          <p className="mt-8 max-w-md text-lg leading-relaxed text-black/70 sm:text-xl">
+          <p className="mt-8 max-w-md text-lg leading-relaxed text-ink/70 sm:text-xl">
             Building web experiences for FinTech and Web3.
           </p>
           <div className="mt-9 flex flex-wrap gap-3">
@@ -39,8 +39,8 @@ export default function Hero() {
           </div>
         </div>
 
-        <motion.figure style={{ rotate, y }} className="mx-auto w-full max-w-[24rem] rounded-[22px] border-2 border-black bg-white p-3 lg:mx-0 lg:justify-self-end">
-          <div className="relative aspect-[4/5] overflow-hidden rounded-[14px] border-2 border-black">
+        <motion.figure style={{ rotate, y }} className="mx-auto w-full max-w-[24rem] rounded-[22px] border-2 border-ink bg-pop p-3 lg:mx-0 lg:justify-self-end">
+          <div className="relative aspect-[4/5] overflow-hidden rounded-[14px] border-2 border-ink">
             <Image
               src="/junhao-hero-color.jpg"
               alt="Jun Hao Lim Portrait"

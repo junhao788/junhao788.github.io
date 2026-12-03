@@ -3,7 +3,7 @@ import { useState } from 'react';
 import { label, pillDark } from '@/lib/poster';
 
 const field =
-  'w-full rounded-[14px] border-2 border-black bg-white px-4 py-3.5 text-[1.05rem] text-black placeholder:text-black/40 focus:outline-none focus:ring-4 focus:ring-black/15';
+  'w-full rounded-[14px] border-2 border-ink bg-white px-4 py-3.5 text-[1.05rem] text-ink placeholder:text-ink/40 focus:outline-none focus:ring-4 focus:ring-ink/15';
 
 type Status = 'idle' | 'sending' | 'sent' | 'error';
 
@@ -76,7 +76,7 @@ export default function ContactForm() {
         >
           {status === 'sending' ? 'Sending…' : 'Send message'}
         </button>
-        <p role="status" aria-live="polite" className="text-sm text-black/70">
+        <p role="status" aria-live="polite" className="text-sm text-ink/70">
           {status === 'sent' && 'Message sent. I’ll reply by email.'}
           {status === 'error' && 'The message didn’t go through. Try again, or email me directly.'}
         </p>

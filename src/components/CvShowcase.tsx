@@ -20,7 +20,7 @@ export default function CvShowcase() {
         rel="noopener noreferrer"
         aria-label="Open the full CV as a PDF"
         style={{ rotateX: tilt, rotate, transformOrigin: '50% 100%' }}
-        className="block overflow-hidden rounded-[14px] border-2 border-black bg-white"
+        className="block overflow-hidden rounded-[14px] border-2 border-ink bg-white"
       >
         <Image
           src="/cv-resume-preview.png"
