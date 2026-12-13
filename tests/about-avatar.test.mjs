@@ -11,19 +11,10 @@ const experienceStart = html.indexOf('id="experience"', aboutStart);
 const hero = html.slice(0, aboutStart);
 const about = html.slice(aboutStart, experienceStart);
 
-test('the About portrait uses the laptop avatar while the hero keeps its photo', () => {
+test('the hero and About are type-led, with no photo or avatar', () => {
   assert.ok(aboutStart > 0);
   assert.ok(experienceStart > aboutStart);
-  assert.ok(hero.includes('alt="Jun Hao Lim Portrait"'), 'hero photo should remain');
-  assert.ok(about.includes('junhao-chibi-laptop-transparent.png'), 'About avatar should load');
-  assert.ok(about.includes('alt="Jun Hao Lim holding a laptop"'), 'About avatar should have useful alt text');
-  assert.ok(!about.includes('portrait.png'), 'About should not retain the old portrait');
-});
-
-test('the hero shows the supplied colour portrait without a monochrome treatment', () => {
-  const portrait = hero.match(/<img alt="Jun Hao Lim Portrait"[^>]*>/)?.[0];
-  assert.ok(portrait, 'hero portrait should render');
-  assert.match(portrait, /src="\/junhao-hero-color\.jpg"/);
-  assert.doesNotMatch(portrait, /grayscale|contrast-|opacity-/);
-  assert.ok(!hero.includes('bg-gradient-to-t from-black'), 'hero portrait should not have a dark overlay');
+  assert.ok(!hero.includes('junhao-hero-color.jpg'), 'hero should not show the photo');
+  assert.ok(!about.includes('junhao-chibi-laptop-transparent.png'), 'About should not show the avatar');
+  assert.ok(about.includes('contracts.'), 'About keeps its statement');
 });

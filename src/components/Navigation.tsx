@@ -1,5 +1,3 @@
-import { label } from '@/lib/poster';
-
 const links = [
   { label: 'Work', href: '#work' },
   { label: 'About', href: '#about' },
@@ -8,28 +6,24 @@ const links = [
   { label: 'Contact', href: '#contact' },
 ];
 
-export default function Navigation({ cvUrl }: { cvUrl: string }) {
+/** My signature in Klein blue, written in on load, and mono links on the right. */
+export default function Navigation() {
   return (
-    <header className="sticky top-0 z-50 bg-ink">
-      <div className="flex h-13 items-center justify-between gap-4 px-4 sm:px-6">
-        <a href="#top" className={`${label} text-[0.72rem] text-paper`}>
-          Lim Jun Hao
-        </a>
-        <nav aria-label="Primary" className="hidden items-center gap-8 md:flex">
-          {links.map((link) => (
-            <a key={link.href} href={link.href} className={`${label} text-[0.65rem] text-paper/60 transition-colors hover:text-paper`}>
-              {link.label}
-            </a>
-          ))}
-        </nav>
-        <a
-          href={cvUrl}
-          download="Lim-Jun-Hao-Resume.pdf"
-          className={`${label} inline-flex h-8 items-center rounded-full bg-pop px-4 text-[0.62rem] text-ink transition-colors hover:bg-paper`}
-        >
-          Download CV
-        </a>
-      </div>
+    // Two fixed pieces rather than one bar: the links invert over dark scenes, the signature keeps its colour (white over the dark work section).
+    <header>
+      <a href="#top" aria-label="Jun Hao Lim, back to the start" className="fixed left-6 top-4 z-[200] block text-klein transition-colors duration-300 sm:left-10 lg:left-12">
+        <span className="sign-in block font-signature text-[2.6rem] leading-none sm:text-[3rem]">Jun Hao Lim</span>
+        <svg aria-hidden="true" viewBox="0 0 160 12" style={{ animationDelay: "1.4s" }} className="sign-in -mt-2 ml-6 block h-2.5 w-36">
+          <path d="M2 9 C 40 2, 90 2, 158 6" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" />
+        </svg>
+      </a>
+      <nav aria-label="Primary" className="fixed right-6 top-8 z-[200] flex items-center sm:right-10 lg:right-12 gap-5 font-mono text-xs uppercase tracking-[0.14em] text-white mix-blend-difference sm:gap-7">
+        {links.map((link) => (
+          <a key={link.href} href={link.href} className={`opacity-75 transition-opacity hover:opacity-100 ${link.label === 'Contact' ? '' : 'hidden md:inline'}`}>
+            {link.label}
+          </a>
+        ))}
+      </nav>
     </header>
   );
 }
