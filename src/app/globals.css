@@ -1,49 +1,86 @@
 @import "tailwindcss";
 
 /*
- * Poster series printed in two colours, like a risograph:
- * cobalt blue ink on blush paper, with fluorescent pink as the second ink.
- * Shared component styles live in src/lib/poster.ts.
+ * White first, with black type and International Klein Blue. Scenes play like an ad spot: an extra-wide heavy face
+ * carries each shot, and a mono face labels it like a broadcast overlay.
  */
 @theme inline {
-  --font-sans: var(--font-inter), ui-sans-serif, system-ui, -apple-system, sans-serif;
-  --color-ink: #1b2370;
-  --color-paper: #ffe3ee;
-  --color-pop: #ff3d9a;
-  --color-rose: #f7b8d2;
+  --font-sans: var(--font-archivo), ui-sans-serif, system-ui, sans-serif;
+  --font-mono: var(--font-jetbrains), ui-monospace, monospace;
+  --font-signature: var(--font-signature-face), cursive;
+  --font-serif: var(--font-serif-face), ui-serif, Georgia, serif;
+  --color-ink: #050505;
+  --color-ink-2: #111114;
+  --color-paper: #ffffff;
+  --color-muted: #8a8a90;
+  --color-klein: #002fa7;
 }
 
 html {
-  scroll-behavior: smooth;
-  scroll-padding-top: 3.5rem;
-  background: #1b2370;
+  background: #ffffff;
+}
+
+/* Lenis drives scrolling; native smooth scrolling would fight it. */
+html.lenis,
+html.lenis body {
+  height: auto;
+}
+.lenis.lenis-smooth {
+  scroll-behavior: auto !important;
+}
+.lenis.lenis-stopped {
+  overflow: hidden;
 }
 
 body {
-  background: #1b2370;
-  color: #ffe3ee;
+  background: #ffffff;
+  color: #050505;
   font-family: var(--font-sans);
-  letter-spacing: -0.011em;
   overflow-x: hidden;
 }
 
 ::selection {
-  background: #ff3d9a;
-  color: #1b2370;
+  background: #002fa7;
+  color: #fff;
 }
 
 :focus-visible {
-  outline: 2px solid currentColor;
+  outline: 2px solid #002fa7;
   outline-offset: 3px;
 }
 
-.no-scrollbar { scrollbar-width: none; }
-.no-scrollbar::-webkit-scrollbar { display: none; }
+/* Extra-wide cut of Archivo for the words that carry each shot. */
+.wide {
+  font-stretch: 125%;
+  font-variation-settings: "wdth" 125;
+}
+
+/* The signature writes itself in once, left to right, like a pen stroke. */
+@keyframes sign {
+  from { clip-path: inset(0 100% 0 0); }
+  to { clip-path: inset(0 0 0 0); }
+}
+.sign-in {
+  animation: sign 1.6s cubic-bezier(0.65, 0, 0.35, 1) 0.2s both;
+}
 
 @media (prefers-reduced-motion: reduce) {
-  html { scroll-behavior: auto; }
   *, *::before, *::after {
     transition-duration: 0ms !important;
     animation-duration: 0ms !important;
   }
+}
+
+/* Set while a dark section sits under the signature (see lib/on-dark.ts): Klein blue would vanish against it. */
+html[data-on-dark] header > a {
+  color: #fff;
+}
+
+/* The level meters on the About mixer. */
+@keyframes meter {
+  0% { transform: scaleY(0.3); }
+  25% { transform: scaleY(0.78); }
+  50% { transform: scaleY(0.48); }
+  75% { transform: scaleY(0.95); }
+  100% { transform: scaleY(0.6); }
 }

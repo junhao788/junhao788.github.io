@@ -7,12 +7,11 @@ import { fileURLToPath } from 'node:url';
 const root = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '..');
 const html = fs.readFileSync(path.join(root, 'out', 'index.html'), 'utf8');
 
-test('hero introduction comes before the portrait in reading order', () => {
-  const title = html.indexOf('Jun Hao');
-  const introduction = html.indexOf('Frontend &amp; Full-Stack Developer');
-  const portrait = html.indexOf('Jun Hao Lim Portrait');
+test('the landing slate names me before it gives my role', () => {
+  const top = html.indexOf('id="top"');
+  const title = html.indexOf('Jun Hao Lim', top);
+  const introduction = html.indexOf('Frontend &amp; Full-Stack Developer', top);
 
-  assert.ok(title >= 0 && introduction >= 0 && portrait >= 0);
-  assert.ok(title < introduction);
-  assert.ok(introduction < portrait);
+  assert.ok(top >= 0 && title > top && introduction > title);
+  assert.ok(html.indexOf('id="intro"') > introduction, 'the opening statements follow the landing');
 });
