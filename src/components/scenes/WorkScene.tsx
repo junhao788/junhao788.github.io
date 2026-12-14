@@ -1,5 +1,5 @@
 'use client';
-import { useEffect, useState } from 'react';
+import { useState } from 'react';
 import Image from 'next/image';
 import { AnimatePresence, motion, useMotionValueEvent, useTransform } from 'framer-motion';
 import { projectIndex } from '@/lib/content';
@@ -42,25 +42,15 @@ function Readout({ value }: { value: number }) {
 }
 
 /**
- * Selected work, laid out as a dark media player across the whole section: a heading and a track of every project
- * at the top, covers and the video below. The section is pinned while you scroll through it, and the scroll moves
+ * Selected work, across the whole section: a heading and a track of every project at the top, the covers and what
+ * each project is below. The section is pinned while you scroll through it, and the scroll moves
  * the player from one project to the next.
  */
 export default function WorkScene() {
   const { ref, progress, still } = useScene<HTMLElement>();
   const position = useTransform(progress, positionAt);
   const [current, setCurrent] = useState(0);
-  const [active, setActive] = useState(false);
   useMotionValueEvent(position, 'change', (p) => setCurrent(Math.round(p)));
-
-  // Only run the player's reel while the section is on screen.
-  useEffect(() => {
-    const el = ref.current;
-    if (!el) return;
-    const observer = new IntersectionObserver(([e]) => setActive(e.isIntersecting), { rootMargin: '200px' });
-    observer.observe(el);
-    return () => observer.disconnect();
-  }, [ref]);
 
   useOnDark(ref);
 
@@ -138,8 +128,8 @@ export default function WorkScene() {
   return (
     <section ref={ref} id="work" aria-labelledby="work-title" className="relative bg-[#0a0a0c] text-white" style={{ height: `${N * 55 + 80}svh` }}>
       {list}
-      <div className="sticky top-0 flex h-svh flex-col overflow-hidden pb-14 pt-24 lg:pb-16 lg:pt-24">
-        <ProjectPlayer entries={projectIndex} position={position} current={current} active={active} goTo={goTo} header={header} heading={heading} />
+      <div className="sticky top-0 flex h-svh flex-col overflow-hidden pb-16 pt-24">
+        <ProjectPlayer entries={projectIndex} position={position} current={current} goTo={goTo} header={header} heading={heading} />
       </div>
     </section>
   );
