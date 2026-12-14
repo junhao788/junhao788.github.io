@@ -213,7 +213,12 @@ export const skills = [
 export type IndexEntry = {
   title: string;
   category: string;
+  /** One line about the project. */
+  tagline: string;
+  /** A short explanation of what it is. */
   description: string;
+  /** What I did on it, when it was a team project. */
+  contribution?: string;
   /** Wide screenshot of the site, and its width over its height. */
   image: string;
   imageAspect: number;
@@ -232,5 +237,5 @@ export type IndexEntry = {
 };
 
 export const projectIndex: IndexEntry[] = [
-  ...projects.map((p) => ({ title: p.title, category: p.category, description: p.tagline, image: p.image, imageAspect: p.imageWidth / p.imageHeight, shot: p.shots[0] ?? p.image, shots: p.shots, tech: p.tech, link: p.link })),
+  ...projects.map((p) => ({ title: p.title, category: p.category, tagline: p.tagline, description: p.description, contribution: p.contribution, image: p.image, imageAspect: p.imageWidth / p.imageHeight, shot: p.shots[0] ?? p.image, shots: p.shots, tech: p.tech, link: p.link })),
 ];
