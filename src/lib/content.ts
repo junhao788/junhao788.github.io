@@ -158,7 +158,7 @@ export const journey: JourneyStop[] = [
     when: '2024–26',
     role: 'Bachelor of Computer Science',
     org: 'Swinburne University of Technology',
-    meta: 'Major in Software Development, CGPA 1.9',
+    meta: 'Major in Software Development, CGPA 2.5',
     track: 'study',
     from: 2024.1,
     to: 2026.9,
